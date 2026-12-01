@@ -25,7 +25,7 @@ O `.cpanel.yml` define o que é copiado; o `.htaccess` força HTTPS e define o c
 |---|---|
 | Número do WhatsApp | `assets/js/main.js` → `WHATSAPP` (e o `href` de fallback `wa.me/5531992932034` no HTML) |
 | Mensagens automáticas do WhatsApp | atributo `data-wa` de cada botão em `index.html` |
-| Pacotes e preços | seção `#pacotes` em `index.html` |
+| Cobertura sob medida (sem preços) | seção `#cobertura` em `index.html` |
 | Cores e fontes | variáveis em `:root` no início de `assets/css/style.css` |
 | Filmes do portfólio | cards em `#filmes` (o player lê o vídeo, a capa e o título de cada card) |
 | Reviva o Sim (casamento em destaque) | seção `#reviva` em `index.html` |

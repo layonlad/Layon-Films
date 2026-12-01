@@ -376,6 +376,43 @@
     });
   }
 
+  /* ---------------------------------------------------------- Monte a sua cobertura */
+  const build = $('#cobertura-form');
+  if (build) {
+    const cta = $('#b-cta');
+    const summary = $('#b-summary');
+    const dateEl = $('#b-date');
+    const placeEl = $('#b-place');
+    const emptyText = 'Marque o que você gostaria de ter. Se ainda não sabe, sem problema, conversamos.';
+    const list = arr => arr.length < 2 ? arr.join('') : `${arr.slice(0, -1).join(', ')} e ${arr[arr.length - 1]}`;
+    const esc = t => t.replace(/[<>&"]/g, '');
+    const fmtDate = v => { const [y, m, d] = v.split('-'); return y && m && d ? `${d}/${m}/${y}` : ''; };
+    const now = new Date();
+    dateEl.min = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+    const update = () => {
+      const items = $$('input[name="item"]:checked', build).map(i => i.value);
+      const date = dateEl.value ? fmtDate(dateEl.value) : '';
+      const place = placeEl.value.trim();
+      let msg = 'Olá, Layon! Montei a minha cobertura pelo site da Layon Films.';
+      if (items.length) msg += ` Quero ${list(items)}.`;
+      if (date) msg += ` A data do meu casamento é ${date}.`;
+      if (place) msg += ` Será em ${place}.`;
+      msg += ' Podemos conversar sobre o meu evento?';
+      cta.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+      if (!items.length && !date && !place) { summary.textContent = emptyText; return; }
+      const parts = [];
+      if (items.length) parts.push(`<b>${list(items)}</b>`);
+      if (date) parts.push(`data <b>${date}</b>`);
+      if (place) parts.push(`local <b>${esc(place)}</b>`);
+      summary.innerHTML = `Sua cobertura: ${parts.join(' · ')}.`;
+    };
+    build.addEventListener('input', update);
+    build.addEventListener('change', update);
+    build.addEventListener('submit', e => e.preventDefault());
+    update();
+  }
+
   /* ---------------------------------------------------------- Luz que acompanha o cursor nos cards */
   if (canHover && !reduceMotion) {
     $$('[data-spot]').forEach(el => {
