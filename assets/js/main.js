@@ -106,10 +106,12 @@
     if (y < lastY - 4) header.classList.remove('is-hidden');
     lastY = y;
 
-    const heroBottom = hero.offsetTop + hero.offsetHeight * 0.75;
-    const ctaRect = cta.getBoundingClientRect();
-    const ctaVisible = ctaRect.top < innerHeight * 0.8 && ctaRect.bottom > 0;
-    fab.classList.toggle('is-visible', y > heroBottom && !ctaVisible);
+    if (fab && hero) {
+      const heroBottom = hero.offsetTop + hero.offsetHeight * 0.75;
+      const ctaRect = cta ? cta.getBoundingClientRect() : { top: Infinity, bottom: 0 };
+      const ctaVisible = ctaRect.top < innerHeight * 0.8 && ctaRect.bottom > 0;
+      fab.classList.toggle('is-visible', y > heroBottom && !ctaVisible);
+    }
 
     if (timeline) {
       const r = timeline.getBoundingClientRect();
@@ -130,7 +132,7 @@
   onScroll();
 
   // Item ativo do menu
-  const navLinks = $$('.nav a');
+  const navLinks = $$('.nav a[href^="#"]');
   if ('IntersectionObserver' in window) {
     const spy = new IntersectionObserver(entries => {
       entries.forEach(e => {

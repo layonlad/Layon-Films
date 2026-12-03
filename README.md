@@ -29,6 +29,8 @@ O `.cpanel.yml` define o que é copiado; o `.htaccess` força HTTPS e define o c
 | Cores e fontes | variáveis em `:root` no início de `assets/css/style.css` |
 | Filmes do portfólio | cards em `#filmes` (o player lê o vídeo, a capa e o título de cada card) |
 | Reviva o Sim (casamento em destaque) | seção `#reviva` em `index.html` |
+| Aba Trabalhos realizados (filmes e fotos extras) | `trabalhos.html` (filmes `assets/video/trabalho-*.mp4`, fotos `assets/img/*/t-*.jpg`) |
+| Sobre mim (texto, números e fotos de outros trabalhos) | seção `#sobre` em `index.html` (fotos `assets/img/*/s-*.jpg`) |
 
 ## Fonte das informações
 

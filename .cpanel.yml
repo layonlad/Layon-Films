@@ -4,4 +4,4 @@
 deployment:
   tasks:
     - export DEPLOYPATH=$HOME/layonfilms.com.br/
-    - /bin/cp -R index.html robots.txt sitemap.xml .htaccess assets $DEPLOYPATH
+    - /bin/cp -R index.html trabalhos.html robots.txt sitemap.xml .htaccess assets $DEPLOYPATH
