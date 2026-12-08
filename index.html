@@ -28,7 +28,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="preload" as="image" href="assets/video/posters/filme-02.jpg">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261202">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261208">
 
   <script type="application/ld+json">
   {
@@ -90,6 +90,7 @@
           <li><a href="#sobre">Sobre</a></li>
           <li><a href="#storymaker">Storymaker</a></li>
           <li><a href="#filmes">Filmes</a></li>
+          <li><a href="#drone">Drone</a></li>
           <li><a href="#cobertura">Cobertura</a></li>
           <li><a href="#reviva">Reviva o Sim</a></li>
           <li><a href="#galeria">Galeria</a></li>
@@ -110,11 +111,12 @@
         <li><a href="#sobre"><small>02</small>Sobre mim</a></li>
         <li><a href="#storymaker"><small>03</small>Storymaker</a></li>
         <li><a href="#filmes"><small>04</small>Filmes</a></li>
-        <li><a href="#cobertura"><small>05</small>Sua cobertura</a></li>
-        <li><a href="#reviva"><small>06</small>Reviva o Sim</a></li>
-        <li><a href="#galeria"><small>07</small>Galeria</a></li>
-        <li><a href="#experiencia"><small>08</small>Como funciona</a></li>
-        <li><a href="trabalhos.html"><small>09</small>Trabalhos realizados</a></li>
+        <li><a href="#drone"><small>05</small>Drone</a></li>
+        <li><a href="#cobertura"><small>06</small>Sua cobertura</a></li>
+        <li><a href="#reviva"><small>07</small>Reviva o Sim</a></li>
+        <li><a href="#galeria"><small>08</small>Galeria</a></li>
+        <li><a href="#experiencia"><small>09</small>Como funciona</a></li>
+        <li><a href="trabalhos.html"><small>10</small>Trabalhos realizados</a></li>
       </ol>
     </nav>
     <div class="menu-foot">
@@ -362,6 +364,27 @@
         <div class="gallery-actions">
           <a class="btn btn-ghost" href="trabalhos.html">Ver trabalhos realizados</a>
           <a class="btn btn-gold" href="#cobertura">Quero um filme assim no meu casamento</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4b. DRONE EM TELA CHEIA -->
+    <section class="drone" id="drone" aria-labelledby="drone-title">
+      <div class="drone-media" aria-hidden="true">
+        <video id="drone-video" muted loop playsinline preload="none" poster="assets/video/posters/drone-cinematico.jpg" data-src-hd="assets/video/drone-cinematico-1080.mp4" data-src-sd="assets/video/drone-cinematico-720.mp4"></video>
+      </div>
+      <div class="drone-shade" aria-hidden="true"></div>
+      <div class="drone-hud" aria-hidden="true">
+        <span><i class="rec"></i>Vista aérea</span>
+        <span>Drone 4K</span>
+      </div>
+      <div class="container drone-inner">
+        <p class="eyebrow" data-reveal>Imagens aéreas</p>
+        <h2 class="drone-title" id="drone-title" data-split>Do alto, <em>a cerimônia inteira.</em></h2>
+        <p class="drone-text">O jardim, os convidados e o caminho até o altar vistos de cima. Imagens de drone que mostram o lugar e o tamanho do momento, com tratamento de cor cinematográfico.</p>
+        <div class="drone-actions">
+          <button class="btn btn-ghost" type="button" id="drone-full"><svg class="ico"><use href="#i-play"/></svg>Ver em tela cheia</button>
+          <a class="btn btn-gold" href="https://wa.me/5531992932034" data-wa="Olá, Layon! Vi as imagens de drone no site e quero imagens aéreas no meu casamento. Podemos conversar?" target="_blank" rel="noopener"><svg class="ico"><use href="#i-whats"/></svg>Quero drone no meu evento</a>
         </div>
       </div>
     </section>
@@ -650,6 +673,7 @@
           <li><a href="#sobre">Sobre mim</a></li>
           <li><a href="#storymaker">Storymaker</a></li>
           <li><a href="#filmes">Filmes</a></li>
+          <li><a href="#drone">Drone</a></li>
           <li><a href="#cobertura">Cobertura</a></li>
           <li><a href="#reviva">Reviva o Sim</a></li>
           <li><a href="#galeria">Galeria</a></li>
@@ -697,6 +721,6 @@
     <button class="modal-nav next" type="button" data-next aria-label="Próxima foto"><svg class="ico"><use href="#i-right"/></svg></button>
   </div>
 
-  <script src="assets/js/main.js?v=20261202" defer></script>
+  <script src="assets/js/main.js?v=20261208" defer></script>
 </body>
 </html>

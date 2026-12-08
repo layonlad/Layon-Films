@@ -629,7 +629,7 @@ h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
 /* -------------------------------------------------------------- Aba "Trabalhos realizados" e Sobre ampliado */
 .nav a.nav-tab { color: var(--gold-soft); }
 .nav a.nav-tab:hover { color: var(--white); }
-.menu.is-open li:nth-child(9) a { transition-delay: .4s; }
+.menu.is-open li:nth-child(9) a { transition-delay: .4s; } .menu.is-open li:nth-child(10) a { transition-delay: .45s; }
 @media (max-width: 1240px) and (min-width: 961px) {
   .header-inner { gap: 16px; }
   .nav ul { gap: 14px; }
@@ -701,6 +701,36 @@ h1, h2, h3, h4, p, figure, blockquote { margin: 0; }
   .moments li:nth-child(3n + 2) { margin-top: 0; }
   .moments li:nth-child(even) { margin-top: clamp(14px, 4vw, 24px); }
 }
+
+/* -------------------------------------------------------------- Drone em tela cheia */
+.drone { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; background: var(--black); }
+.drone-media { position: absolute; inset: 0; z-index: -2; background: #0b0b0a url("../video/posters/drone-cinematico.jpg") center / cover no-repeat; }
+.drone-media video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; opacity: 0; transform: scale(1.06); transition: opacity 1.4s var(--ease), transform 8s linear; }
+.drone-media video.is-playing { opacity: 1; transform: scale(1); }
+.drone-shade { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% 45%, transparent 45%, rgba(8,8,8,.55) 100%),
+    radial-gradient(70% 60% at 15% 85%, rgba(8,8,8,.55), transparent 70%),
+    linear-gradient(180deg, var(--black) 0%, rgba(8,8,8,.15) 16%, rgba(8,8,8,0) 42%, rgba(8,8,8,.6) 70%, var(--black) 100%); }
+.drone-hud { position: absolute; top: calc(var(--header-h) + 18px); left: 0; right: 0; display: flex; justify-content: space-between; max-width: calc(var(--maxw) + var(--gutter) * 2); margin: 0 auto; padding-inline: var(--gutter); font: 500 10.5px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: rgba(245,242,236,.72); }
+.drone-hud span { display: inline-flex; align-items: center; gap: 10px; }
+.drone-inner { padding-bottom: clamp(56px, 9vh, 110px); padding-top: 30vh; }
+.drone-title { font: 300 clamp(2.8rem, 7vw, 6.4rem)/1 var(--serif); letter-spacing: -.02em; max-width: 900px; text-wrap: balance; text-shadow: 0 2px 30px rgba(0,0,0,.45); }
+.drone-title em { font-style: italic; font-weight: 400; color: var(--gold-soft); text-shadow: var(--glow-text); }
+.drone-text { max-width: 520px; margin-top: 22px; color: rgba(245,242,236,.85); font-size: clamp(15px, 1.25vw, 17.5px); text-shadow: 0 1px 14px rgba(0,0,0,.6); }
+.drone-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.drone .eyebrow { text-shadow: 0 1px 10px rgba(0,0,0,.8); }
+/* Celular em pé: o vídeo deitado cobre a tela e passeia devagar de um lado ao outro */
+@media (max-aspect-ratio: 1/1) {
+  .drone-media video { animation: dronePan 15s ease-in-out infinite alternate; }
+}
+@keyframes dronePan { from { object-position: 22% 50%; } to { object-position: 78% 50%; } }
+@media (max-width: 760px) {
+  .drone-shade { background: linear-gradient(180deg, var(--black) 0%, rgba(8,8,8,.1) 14%, rgba(8,8,8,0) 30%, rgba(8,8,8,.55) 46%, rgba(8,8,8,.82) 64%, var(--black) 100%); }
+  .drone-hud { top: calc(var(--header-h) + 10px); }
+  .drone-actions .btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .drone-media video { animation: none; transform: none; } }
 
 /* -------------------------------------------------------------- Movimento reduzido */
 @media (prefers-reduced-motion: reduce) {

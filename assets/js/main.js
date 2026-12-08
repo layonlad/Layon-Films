@@ -245,6 +245,42 @@
     }, { passive: true });
   });
 
+  /* ---------------------------------------------------------- Drone em tela cheia */
+  const drone = $('#drone');
+  const droneVideo = $('#drone-video');
+  if (drone && droneVideo) {
+    const conn = navigator.connection || {};
+    const slow = saveData || /(^|-)2g|3g/.test(conn.effectiveType || '');
+    const longSide = Math.max(innerWidth, innerHeight) * (devicePixelRatio || 1);
+    const pick = () => (slow || longSide < 1300) ? droneVideo.dataset.srcSd : droneVideo.dataset.srcHd;
+    const load = () => { if (!droneVideo.getAttribute('src')) { droneVideo.src = pick(); droneVideo.preload = 'auto'; } };
+    const play = () => { load(); droneVideo.play().then(() => droneVideo.classList.add('is-playing')).catch(() => {}); };
+    droneVideo.addEventListener('playing', () => droneVideo.classList.add('is-playing'));
+    droneVideo.addEventListener('error', () => droneVideo.classList.remove('is-playing'));
+    if ('IntersectionObserver' in window) {
+      // Carrega um pouco antes de chegar e só toca enquanto está na tela
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) load(); }, { rootMargin: '600px 0px' }).observe(drone);
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting && !reduceMotion && !saveData) play(); else droneVideo.pause();
+      }, { threshold: 0.2 }).observe(drone);
+    } else if (!reduceMotion && !saveData) play();
+
+    const full = $('#drone-full');
+    if (full) full.addEventListener('click', () => {
+      // Tela cheia sempre na versão em alta
+      if (droneVideo.dataset.srcHd && !droneVideo.src.endsWith(droneVideo.dataset.srcHd)) {
+        const t = droneVideo.currentTime || 0;
+        droneVideo.src = droneVideo.dataset.srcHd;
+        droneVideo.addEventListener('loadedmetadata', () => { droneVideo.currentTime = t; }, { once: true });
+      }
+      droneVideo.play().then(() => droneVideo.classList.add('is-playing')).catch(() => {});
+      const fs = droneVideo.requestFullscreen || droneVideo.webkitRequestFullscreen || droneVideo.webkitEnterFullscreen;
+      const fallback = () => window.open(droneVideo.dataset.srcHd, '_blank', 'noopener');
+      if (fs) { try { const r = fs.call(droneVideo); if (r && r.catch) r.catch(fallback); } catch (err) { fallback(); } } else fallback();
+      if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
+    });
+  }
+
   /* ---------------------------------------------------------- Modais (base) */
   let lastFocus = null;
   const openModal = m => {
@@ -300,6 +336,7 @@
     films = $$('.film-card', card.closest('.film-rail'));
     cards.forEach(stopPreview);
     if (heroVideo) heroVideo.pause();
+    if (droneVideo) droneVideo.pause();
     openModal(filmModal);
     setFilm(films.indexOf(card));
   }
