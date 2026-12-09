@@ -10,6 +10,24 @@
     gtag('js', new Date());
   </script>
   <!-- End Google Tag Manager -->
+  <!-- Event snippet for Solicitar cotação conversion page
+  In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
+  <script>
+  function gtag_report_conversion(url) {
+    var callback = function () {
+      if (typeof(url) != 'undefined') {
+        window.location = url;
+      }
+    };
+    gtag('event', 'conversion', {
+        'send_to': 'AW-18587320931/ir6cCIqcvLwdEOOEkJ9F',
+        'value': 1.0,
+        'currency': 'BRL',
+        'event_callback': callback
+    });
+    return false;
+  }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Layon Films | Storymaker e cobertura audiovisual de eventos</title>
   <meta name="description" content="Layon Films transforma momentos reais em histórias visuais. Storymaker e cobertura audiovisual de casamentos e eventos com olhar cinematográfico, vídeos verticais e entrega rápida.">
