@@ -21,6 +21,17 @@
     a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.wa)}`;
   });
 
+  /* ---------------------------------------------------------- Conversão Google Ads: clique em qualquer link do WhatsApp */
+  // Delegação: cobre os links criados no HTML, o botão flutuante, o do player e o da montagem da cobertura
+  document.addEventListener('click', e => {
+    const link = e.target.closest && e.target.closest('a[href*="wa.me"]');
+    if (!link) return;
+    try {
+      // Sem URL: só registra a conversão; o link abre normalmente em outra aba
+      if (typeof gtag_report_conversion === 'function') gtag_report_conversion();
+    } catch (err) { /* a medição nunca deve impedir o contato */ }
+  });
+
   /* ---------------------------------------------------------- Abertura */
   const intro = $('#intro');
   const start = () => {
